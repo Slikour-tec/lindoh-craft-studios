@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Lindoh Craft Studios • Lindokuhle Ngcobo</title>
+  <meta name="description" content="Branding & printing, web development, and minimalist photography by Lindokuhle Ngcobo — Lindoh Craft Studios." />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --bg:#0f1115; --panel:#141824; --muted:#8892b0; --txt:#e6edf7; --acc:#7c5cff; --acc2:#10b981; --card:#0f1320;
+      --shadow: 0 10px 30px rgba(2,12,27,0.35);
+    }
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{margin:0;font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,Ubuntu,Cantarell,'Helvetica Neue',Arial,sans-serif;background:linear-gradient(180deg,#0b0e14, #0f1115 40%, #0b0e14);color:var(--txt)}
+    a{color:inherit;text-decoration:none}
+    img{max-width:100%;display:block}
+
+    /* Layout */
+    .container{width:min(1200px,92vw);margin-inline:auto}
+    header{position:sticky;top:0;z-index:30;background:rgba(15,17,21,.6);backdrop-filter:saturate(180%) blur(10px);border-bottom:1px solid rgba(255,255,255,.06)}
+    .nav{display:flex;align-items:center;justify-content:space-between;padding:14px 0}
+    .brand{display:flex;gap:.6rem;align-items:center;font-weight:800;letter-spacing:.3px}
+    .brand .logo{width:38px;height:38px;border-radius:12px;background:conic-gradient(from 180deg,var(--acc),#4f46e5,#22d3ee,#10b981,#f59e0b,#ef4444,var(--acc)); box-shadow:0 6px 18px rgba(124,92,255,.45)}
+    .brand .name{display:flex;flex-direction:column;line-height:1}
+    .brand .name span:first-child{font-size:.86rem;color:var(--muted);font-weight:600}
+    .brand .name strong{font-size:1.02rem}
+
+    nav ul{display:flex;gap:1.1rem;list-style:none;margin:0;padding:0}
+    nav a{padding:8px 12px;border-radius:12px;color:var(--muted)}
+    nav a:hover{background:rgba(124,92,255,.12);color:var(--txt)}
+
+    .cta{display:inline-flex;align-items:center;gap:.6rem;padding:10px 14px;border-radius:14px;background:linear-gradient(135deg,var(--acc),#5b42ff);color:white;box-shadow:var(--shadow);font-weight:700}
+    .cta svg{width:18px}
+
+    /* Hero */
+    .hero{display:grid;grid-template-columns:1.1fr .9fr;gap:2.5rem;align-items:center;padding:64px 0}
+    .chip{display:inline-flex;gap:.5rem;align-items:center;background:rgba(124,92,255,.12);border:1px solid rgba(124,92,255,.35);color:#cfd4ff;padding:6px 10px;border-radius:999px;font-weight:600;font-size:.84rem}
+    .title{font-size:clamp(2rem,5vw,3.2rem);line-height:1.07;margin:14px 0 10px}
+    .subtitle{color:var(--muted);font-size:1.05rem;max-width:60ch}
+    .tag-rotator{display:inline-block;min-height:1.6em}
+
+    .hero-card{background:linear-gradient(180deg,rgba(255,255,255,.06),rgba(255,255,255,.02));border:1px solid rgba(255,255,255,.1);border-radius:24px;padding:22px;box-shadow:var(--shadow)}
+    .grid-2{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
+    .stat{background:var(--card);border:1px solid rgba(255,255,255,.06);border-radius:18px;padding:16px}
+    .stat .k{font-size:1.6rem;font-weight:800}
+
+    /* Sections */
+    section{padding:54px 0;border-top:1px dashed rgba(255,255,255,.06)}
+    h2{font-size:1.6rem;margin:0 0 18px}
+    .muted{color:var(--muted)}
+
+    /* Services */
+    .cards{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+    .card{background:linear-gradient(180deg,#121728,#0d1220);border:1px solid rgba(255,255,255,.08);border-radius:22px;padding:20px;box-shadow:var(--shadow);display:flex;flex-direction:column;gap:.6rem}
+    .card h3{margin:0}
+    .pill{display:inline-flex;gap:.4rem;align-items:center;background:rgba(16,185,129,.12);border:1px solid rgba(16,185,129,.35);color:#c8ffe8;padding:4px 8px;border-radius:999px;font-size:.78rem;font-weight:700}
+    .card ul{margin:.2rem 0 0 1rem;color:var(--muted)}
+
+    /* Portfolio */
+    .portfolio{display:grid;grid-template-columns:repeat(2,1fr);gap:18px}
+    .project{background:linear-gradient(180deg,rgba(255,255,255,.06),rgba(255,255,255,.02));border:1px solid rgba(255,255,255,.08);border-radius:20px;overflow:hidden;display:grid;grid-template-rows:auto 1fr}
+    .project img{width:100%;aspect-ratio:16/9;object-fit:cover}
+    .project .p-body{padding:16px}
+    .project h4{margin:0 0 6px}
+    .btns{display:flex;gap:.6rem;flex-wrap:wrap;margin-top:.6rem}
+    .btn{display:inline-flex;align-items:center;gap:.5rem;padding:8px 12px;border-radius:12px;border:1px solid rgba(255,255,255,.12)}
+    .btn.primary{background:rgba(124,92,255,.18);border-color:rgba(124,92,255,.35)}
+
+    /* About */
+    .about{display:grid;grid-template-columns:1fr 1fr;gap:22px}
+
+    /* Contact */
+    .contact{display:grid;grid-template-columns:1fr .9fr;gap:18px}
+    .contact form{background:linear-gradient(180deg,#121728,#0d1220);border:1px solid rgba(255,255,255,.1);border-radius:18px;padding:18px;display:grid;gap:10px}
+    input, textarea{background:#0b1020;border:1px solid rgba(255,255,255,.12);border-radius:12px;padding:12px;color:var(--txt);font:inherit}
+    textarea{min-height:130px}
+    .contact-card{background:linear-gradient(180deg,rgba(255,255,255,.06),rgba(255,255,255,.02));border:1px solid rgba(255,255,255,.08);border-radius:18px;padding:18px}
+
+    footer{padding:26px 0;color:var(--muted);border-top:1px dashed rgba(255,255,255,.06)}
+
+    /* Responsive */
+    @media (max-width: 980px){
+      .hero{grid-template-columns:1fr;gap:1.8rem}
+      .cards{grid-template-columns:1fr;}
+      .portfolio{grid-template-columns:1fr}
+      .about{grid-template-columns:1fr}
+      .contact{grid-template-columns:1fr}
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container nav">
+      <a href="#top" class="brand">
+        <div class="logo" aria-hidden="true"></div>
+        <div class="name">
+          <span>Lindoh Craft Studios</span>
+          <strong>Lindokuhle Ngcobo</strong>
+        </div>
+      </a>
+      <nav aria-label="Main navigation">
+        <ul>
+          <li><a href="#services">Services</a></li>
+          <li><a href="#portfolio">Portfolio</a></li>
+          <li><a href="#about">About</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+      </nav>
+      <a class="cta" href="#contact" aria-label="Get in touch">
+        <!-- chat icon -->
+        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M8.25 9.75h7.5m-7.5 3H12M21 12a9 9 0 11-18 0 9 9 0 0118 0zm-3 0a6 6 0 11-12 0 6 6 0 0112 0z"/></svg>
+        Hire Me
+      </a>
+    </div>
+  </header>
+
+  <main id="top" class="container">
+    <!-- Hero -->
+    <section class="hero" aria-label="Introduction">
+      <div>
+        <span class="chip">Since 2023 • Durban, South Africa</span>
+        <h1 class="title">Building brands & websites that feel <em style="font-style:normal;color:var(--acc2)">effortless</em>.</h1>
+        <p class="subtitle">Hi, I’m <strong>Lindokuhle Ngcobo</strong> — founder of <strong>Lindoh Craft Studios</strong>. I help startups and small businesses stand out with <span class="tag-rotator" aria-live="polite"></span></p>
+        <div class="btns" style="margin-top:1rem">
+          <a class="btn primary" href="#portfolio">See My Work</a>
+          <a class="btn" href="#services">Explore Services</a>
+        </div>
+        <div class="grid-2" style="margin-top:1.2rem">
+          <div class="stat">
+            <div class="k">20+ </div>
+            <div class="muted">Projects & experiments</div>
+          </div>
+          <div class="stat">
+            <div class="k">3</div>
+            <div class="muted">Focus areas: branding, web, photo</div>
+          </div>
+        </div>
+      </div>
+      <div class="hero-card">
+        <img src="https://via.placeholder.com/900x600?text=Lindoh+Craft+Studios" alt="Showcase collage placeholder" style="border-radius:14px; border:1px solid rgba(255,255,255,.12)">
+        <p class="muted" style="margin:.8rem 0 0">From concept to delivery: logos, brand kits, print assets, and responsive websites.</p>
+      </div>
+    </section>
+
+    <!-- Services -->
+    <section id="services" aria-label="Services">
+      <h2>Services</h2>
+      <p class="muted">Clear deliverables, fast turnarounds, and clean, accessible design.</p>
+      <div class="cards" role="list">
+        <article class="card" role="listitem">
+          <div class="pill">Branding & Printing</div>
+          <h3>Logos, Brand Kits & Print</h3>
+          <p class="muted">Bespoke logos, business cards, flyers, posters, packaging, and signage that make your brand unforgettable.</p>
+          <ul>
+            <li>Logo & visual identity</li>
+            <li>Business cards, flyers, banners</li>
+            <li>Brand guidelines (PDF)</li>
+          </ul>
+        </article>
+        <article class="card" role="listitem">
+          <div class="pill" style="background:rgba(124,92,255,.18);border-color:rgba(124,92,255,.45);color:#dcd5ff">Web Developer & UX Designer</div>
+          <h3>Websites that convert</h3>
+          <p class="muted">Responsive, fast, and accessible sites with modern UX — from landing pages to e‑commerce mockups.</p>
+          <ul>
+            <li>Front‑end (HTML, CSS, JS, React)</li>
+            <li>UI/UX design & prototyping</li>
+            <li>SEO-friendly, deployed on GitHub Pages</li>
+          </ul>
+        </article>
+        <article class="card" role="listitem">
+          <div class="pill" style="background:rgba(59,130,246,.18);border-color:rgba(59,130,246,.45);color:#d2e3ff">Minimalist Photography</div>
+          <h3>Bold stories, clean frames</h3>
+          <p class="muted">Product and brand photography with a minimalist aesthetic for web and print.
+          </p>
+          <ul>
+            <li>Product shots & retouching</li>
+            <li>Brand lifestyle imagery</li>
+            <li>Social media kits</li>
+          </ul>
+        </article>
+      </div>
+    </section>
+
+    <!-- Portfolio -->
+    <section id="portfolio" aria-label="Portfolio">
+      <h2>Featured Projects</h2>
+      <div class="portfolio" role="list">
+        <!-- Project 1 -->
+        <article class="project" role="listitem">
+          <img src="https://via.placeholder.com/400x200?text=Weather+Dashboard" alt="Weather Dashboard preview" />
+          <div class="p-body">
+            <h4>Weather Dashboard</h4>
+            <p class="muted">Responsive web app showing real‑time weather and forecasts via third‑party API. Search cities, save favorites.</p>
+            <div class="btns">
+              <a class="btn" href="#" target="_blank" rel="noopener">GitHub Repo</a>
+              <a class="btn primary" href="#" target="_blank" rel="noopener">Live Demo</a>
+            </div>
+          </div>
+        </article>
+        <!-- Project 2 -->
+        <article class="project" role="listitem">
+          <img src="https://via.placeholder.com/400x200?text=Task+Manager" alt="Task Manager App preview" />
+          <div class="p-body">
+            <h4>Task Manager App</h4>
+            <p class="muted">React productivity tool with drag‑and‑drop to create, organize, and track tasks.</p>
+            <div class="btns">
+              <a class="btn" href="#" target="_blank" rel="noopener">GitHub Repo</a>
+            </div>
+          </div>
+        </article>
+        <!-- Project 3 -->
+        <article class="project" role="listitem">
+          <img src="https://via.placeholder.com/400x200?text=E-Commerce+Store" alt="E‑Commerce Store mock preview" />
+          <div class="p-body">
+            <h4>E‑Commerce Store (Mock)</h4>
+            <p class="muted">Full‑stack concept with auth, product filters, and simulated checkout.</p>
+            <div class="btns">
+              <a class="btn primary" href="#" target="_blank" rel="noopener">Live Demo</a>
+            </div>
+          </div>
+        </article>
+        <!-- Project 4 -->
+        <article class="project" role="listitem">
+          <img src="https://via.placeholder.com/400x200?text=AI+Image+Generator" alt="AI Image Generator preview" />
+          <div class="p-body">
+            <h4>AI Image Generator</h4>
+            <p class="muted">DALL‑E integration for custom images from user prompts with download support.</p>
+            <div class="btns">
+              <a class="btn" href="#" target="_blank" rel="noopener">GitHub Repo</a>
+            </div>
+          </div>
+        </article>
+      </div>
+      <p class="muted" style="margin-top:10px">Tip: Replace placeholders with real screenshots (e.g., from GitHub or Imgur). Keep images 400×200px for consistency.</p>
+    </section>
+
+    <!-- About -->
+    <section id="about" aria-label="About">
+      <h2>About</h2>
+      <div class="about">
+        <div>
+          <p><strong>Personal</strong>: Front‑end developer with a love for clean code and accessible design. Based in Durban, I turn coffee into responsive websites.</p>
+          <p><strong>Brand</strong>: We craft bespoke logos and branding and printing for startups. Founded in 2023, our team blends strategy with bold visuals to make your brand unforgettable.</p>
+        </div>
+        <div class="contact-card">
+          <h3 style="margin-top:0">Quick Contacts</h3>
+          <p>
+            <strong>Email</strong>: <a href="mailto:lindokuhle.ngc@gmail.com">lindokuhle.ngc@gmail.com</a><br>
+            <strong>Phone</strong>: <a href="tel:+27729701864">+27 72 970 1864</a><br>
+            <strong>LinkedIn</strong>: <a href="https://www.linkedin.com/in/lindokuhle-ngcobo-64386510b/" target="_blank" rel="noopener">/in/lindokuhle-ngcobo</a>
+          </p>
+          <a class="btn primary" href="#contact">Start a Project</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact -->
+    <section id="contact" aria-label="Contact">
+      <h2>Let’s work together</h2>
+      <div class="contact">
+        <form onsubmit="event.preventDefault(); alert('Thanks, your message has been prepared for sending via email.'); window.location='mailto:lindokuhle.ngc@gmail.com?subject='+encodeURIComponent(document.getElementById('subj').value)+'&body='+encodeURIComponent(document.getElementById('msg').value+'%0A%0AFrom: '+document.getElementById('name').value+' | '+document.getElementById('email').value);">
+          <label for="name">Name</label>
+          <input id="name" name="name" placeholder="Your name" required>
+          <label for="email">Email</label>
+          <input id="email" name="email" type="email" placeholder="you@example.com" required>
+          <label for="subj">Subject</label>
+          <input id="subj" name="subject" placeholder="Project inquiry">
+          <label for="msg">Message</label>
+          <textarea id="msg" name="message" placeholder="Tell me about your project…" required></textarea>
+          <button class="cta" type="submit">Send Email</button>
+        </form>
+        <div class="contact-card">
+          <h3 style="margin-top:0">Based in Durban</h3>
+          <p class="muted">Available for freelance and collaborations. Prefer GitHub for deployments and version control.</p>
+          <ul class="muted">
+            <li>Email: <a href="mailto:lindokuhle.ngc@gmail.com">lindokuhle.ngc@gmail.com</a></li>
+            <li>Phone: <a href="tel:+27729701864">+27 72 970 1864</a></li>
+            <li>LinkedIn: <a href="https://www.linkedin.com/in/lindokuhle-ngcobo-64386510b/" target="_blank" rel="noopener">Profile</a></li>
+          </ul>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container" style="display:flex;align-items:center;justify-content:space-between;gap:1rem;flex-wrap:wrap">
+      <div>
+        © <span id="year"></span> Lindoh Craft Studios • Designed & built by Lindokuhle Ngcobo
+      </div>
+      <div style="display:flex;gap:.6rem">
+        <a class="btn" href="#top">Back to Top</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // Year
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    // Rotating taglines
+    const lines = [
+      'branding & printing',
+      'web development & UX design',
+      'minimalist photography for bold stories',
+      'helping brands grow through design'
+    ];
+    const target = document.querySelector('.tag-rotator');
+    let i = 0;
+    function rotate(){
+      target.textContent = lines[i % lines.length];
+      i++;
+    }
+    rotate();
+    setInterval(rotate, 2600);
+  </script>
+</body>
+</html>
